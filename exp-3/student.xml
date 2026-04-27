@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE students SYSTEM "student.dtd"?>
+
+<?xml-stylesheet type="text/xsl" href="student.xsl"?>
+
+<students xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:noNamespaceSchemaLocation="student.xsd">
+
+    <student>
+        <id>101</id>
+        <name>Ruturaj</name>
+        <course>BCA</course>
+        <city>Pune</city>
+    </student>
+
+    <student>
+        <id>102</id>
+        <name>Rahul</name>
+        <course>BBA</course>
+        <city>Mumbai</city>
+    </student>
+
+</students>

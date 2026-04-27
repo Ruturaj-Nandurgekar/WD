@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Responsive Resume</title>
+
+<style>
+body{
+font-family:Arial;
+margin:0;
+padding:0;
+background:#f2f2f2;
+color:black;
+transition:0.5s;
+}
+
+/* Dark Mode */
+.dark{
+background:#222;
+color:white;
+}
+
+/* FIXED container color */
+.container{
+width:90%;
+margin:auto;
+background:white;
+transition:0.5s;
+}
+
+.dark .container{
+background:#333;
+color:white;
+}
+
+/* Header Footer */
+header,footer{
+background:navy;
+color:white;
+text-align:center;
+padding:15px;
+}
+
+header img{
+width:100px;
+height:100px;
+border-radius:50%;
+}
+
+main{
+display:grid;
+grid-template-columns:2fr 1fr;
+}
+
+section{
+padding:15px;
+border-bottom:1px solid gray;
+}
+
+.dark section{
+border-bottom:1px solid #555;
+}
+
+.left{
+border-right:1px solid gray;
+}
+
+.dark .left{
+border-right:1px solid #555;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid black;
+padding:8px;
+text-align:center;
+}
+
+.dark th,.dark td{
+border:1px solid white;
+}
+
+button{
+padding:8px;
+margin:5px;
+cursor:pointer;
+}
+
+.progress{
+width:100%;
+background:#ccc;
+}
+
+.bar{
+width:0%;
+height:20px;
+background:green;
+transition:2s;
+}
+
+.hide{
+display:none;
+}
+
+input{
+padding:8px;
+width:90%;
+margin:5px 0;
+}
+
+.dark input{
+background:#444;
+color:white;
+border:1px solid white;
+}
+
+@media(max-width:768px){
+main{
+grid-template-columns:1fr;
+}
+header{
+flex-direction:column;
+}
+}
+</style>
+
+<script>
+function loadPage(){
+alert("Welcome to Resume Page");
+
+let name=prompt("Enter Name");
+document.getElementById("greet").innerHTML="Hello "+name;
+
+document.getElementById("year").innerHTML=new Date().getFullYear();
+document.getElementById("date").innerHTML=document.lastModified;
+
+let c=localStorage.getItem("visit");
+c=c?parseInt(c)+1:1;
+localStorage.setItem("visit",c);
+document.getElementById("count").innerHTML=c;
+
+setTimeout(function(){
+bar1.style.width="90%";
+bar2.style.width="80%";
+},500);
+}
+
+function theme(){
+document.body.classList.toggle("dark");
+}
+
+function hideShow(id){
+document.getElementById(id).classList.toggle("hide");
+}
+
+function searchProject(){
+let s=document.getElementById("search").value.toLowerCase();
+let p=document.getElementsByClassName("project");
+
+for(let i=0;i<p.length;i++){
+p[i].style.display=
+p[i].innerHTML.toLowerCase().includes(s)?"block":"none";
+}
+}
+</script>
+
+</head>
+
+<body onload="loadPage()">
+
+<div class="container">
+
+<header>
+<h1>Ruturaj Nandurgekar</h1>
+<p id="greet"></p>
+<p>Email: ruturaj@gmail.com</p>
+<p>Contact: 1234567890</p>
+
+<button onclick="theme()">Dark/Light</button>
+<button onclick="window.print()">Download</button>
+</header>
+
+<main>
+
+<div class="left">
+
+<section>
+<h2 onclick="hideShow('p1')">Personal Details</h2>
+<div id="p1">
+<p>DOB: 09/09/2004</p>
+<p>Nationality: Indian</p>
+<p>Languages: English, Hindi</p>
+</div>
+</section>
+<section>
+<h2 onclick="hideShow('p2')">Education</h2>
+<div id="p2">
+<table>
+<tr>
+<th>Qualification</th>
+<th>Institution</th>
+<th>Year</th>
+<th>Percentage</th>
+</tr>
+
+<tr>
+<td>10th</td>
+<td>School</td>
+<td>2020</td>
+<td>91%</td>
+</tr>
+
+<tr>
+<td>Diploma</td>
+<td>PES Polytechnic</td>
+<td>2025</td>
+<td>86%</td>
+</tr>
+
+<tr>
+<td>B.Tech</td>
+<td>ICEM Pune</td>
+<td>2028</td>
+<td>8.95 CGPA</td>
+</tr>
+
+</table>
+</section>
+
+<section>
+<h2>Projects</h2>
+
+<input id="search" onkeyup="searchProject()" placeholder="Search">
+
+<p class="project">Hostel Management System</p>
+<p class="project">Antivirus Project</p>
+
+</section>
+
+</div>
+
+<div>
+
+<section>
+<h2 onclick="hideShow('skill')">Skills</h2>
+
+<div id="skill">
+<p>HTML</p>
+<div class="progress"><div class="bar" id="bar1"></div></div>
+
+<p>Java</p>
+<div class="progress"><div class="bar" id="bar2"></div></div>
+</div>
+
+</section>
+
+</div>
+
+</main>
+
+<footer>
+Visitors: <span id="count"></span><br>
+© <span id="year"></span><br>
+Last Updated: <span id="date"></span>
+</footer>
+
+</div>
+
+</body>
+</html>
+

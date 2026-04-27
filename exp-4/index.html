@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Student Registration</title>
+<style>
+body{
+font-family:Arial;
+background:#f2f2f2;
+text-align:center;
+margin-top:50px;
+}
+form{
+background:white;
+padding:30px;
+width:350px;
+margin:auto;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+input,select{
+width:90%;
+padding:10px;
+margin:10px;
+}
+button{
+padding:10px 20px;
+background:green;
+color:white;
+border:none;
+}
+</style>
+</head>
+<body>
+
+<h2>Student Registration Form</h2>
+
+<form action="student_info" method="post">
+
+<input type="text" name="name" placeholder="Enter Name" required>
+
+<input type="email" name="email" placeholder="Enter Email" required>
+
+<select name="year">
+<option>First Year</option>
+<option>Second Year</option>
+<option>Third Year</option>
+<option>Final Year</option>
+</select>
+
+<select name="branch">
+<option>Computer</option>
+<option>IT</option>
+<option>ENTC</option>
+<option>Mechanical</option>
+</select>
+
+<button type="submit">Register</button>
+
+</form>
+
+</body>
+</html>

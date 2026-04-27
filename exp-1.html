@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Resume</title>
+
+<style>
+body{
+font-family:Arial;
+margin:0;
+padding:0;
+background:#f2f2f2;
+}
+
+.container{
+width:90%;
+margin:auto;
+background:white;
+}
+
+/* Header */
+header{
+background:navy;
+color:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+header img{
+width:100px;
+height:100px;
+border-radius:50%;
+}
+
+/* Main Layout */
+main{
+display:grid;
+grid-template-columns:2fr 1fr;
+}
+
+section{
+padding:20px;
+}
+
+.left{
+border-right:1px solid gray;
+}
+
+/* Table */
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid black;
+padding:8px;
+text-align:center;
+}
+
+/* Footer */
+footer{
+background:navy;
+color:white;
+text-align:center;
+padding:10px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+main{
+grid-template-columns:1fr;
+}
+
+header{
+flex-direction:column;
+text-align:center;
+}
+
+header img{
+width:80px;
+height:80px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<div>
+<h1>Ruturaj Nandurgekar</h1>
+<p>Email: ruturaj@gmail.com</p>
+<p>Contact: 1234567890</p>
+<p>Address: Pune</p>
+</div>
+
+<img src="passport.jpeg" alt="Profile Image">
+</header>
+
+<main>
+
+<div class="left">
+
+<section>
+<h2>Personal Details</h2>
+<p>Date of Birth: 09/09/2004</p>
+<p>Gender: Male</p>
+<p>Nationality: Indian</p>
+<p>Languages Known: English, Hindi, Marathi</p>
+</section>
+
+<section>
+<h2>Education</h2>
+
+<table>
+<tr>
+<th>Qualification</th>
+<th>Institution</th>
+<th>Year</th>
+<th>Percentage</th>
+</tr>
+
+<tr>
+<td>10th</td>
+<td>School</td>
+<td>2020</td>
+<td>91%</td>
+</tr>
+
+<tr>
+<td>Diploma</td>
+<td>PES Polytechnic</td>
+<td>2025</td>
+<td>86%</td>
+</tr>
+
+<tr>
+<td>B.Tech</td>
+<td>ICEM Pune</td>
+<td>2028</td>
+<td>8.95 CGPA</td>
+</tr>
+
+</table>
+</section>
+
+<section>
+<h2>Projects</h2>
+
+<article>
+<h3>Hostel Management System</h3>
+<p>Manage hostel rooms and students.</p>
+</article>
+
+<article>
+<h3>Antivirus System</h3>
+<p>Detect malware using hash table.</p>
+</article>
+
+</section>
+
+</div>
+
+<div>
+
+<section>
+<h2>Skills</h2>
+<ul>
+<li>Programming: C, C++, Java, Python</li>
+<li>Web: HTML, CSS, JavaScript, PHP</li>
+<li>Tools: MySQL, Git</li>
+</ul>
+</section>
+
+<section>
+<h2>Declaration</h2>
+<p>I declare that above information is true.</p>
+<p>Place: Pune</p>
+<p>Date: 27/04/2026</p>
+<p>Signature: Ruturaj Nandurgekar</p>
+</section>
+
+</div>
+
+</main>
+
+<footer>
+© 2026 Resume Webpage
+</footer>
+
+</div>
+
+</body>
+</html>

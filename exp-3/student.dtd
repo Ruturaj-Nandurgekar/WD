@@ -1,0 +1,6 @@
+<!ELEMENT students (student+)>
+<!ELEMENT student (id,name,course,city)>
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT course (#PCDATA)>
+<!ELEMENT city (#PCDATA)>
